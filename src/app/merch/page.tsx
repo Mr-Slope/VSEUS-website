@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
 import { BUNDLE, BUNDLE_SEPARATE_PRICE, GALLERY_PHOTOS, PRODUCTS, SHOP_URL, formatPrice } from '@/lib/merch';
 import { SectionDivider } from '@/components/ui/SectionDivider';
+import { MerchSalePopup } from '@/components/merch/MerchSalePopup';
 
 function ShopButton() {
   return (
@@ -79,6 +80,7 @@ function ShirtsIllustration() {
 export default function MerchPage() {
   return (
     <div className="min-h-screen bg-ice">
+      <MerchSalePopup />
 
       {/* Header */}
       <section className="bg-midnight py-20 relative overflow-hidden">

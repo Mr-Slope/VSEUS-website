@@ -8,6 +8,17 @@
 
 export const SHOP_URL = 'https://www.showpass.com/vseus-merchandise-sale-202627';
 
+/**
+ * The current merch sale, featured in the popup on /merch. Bump `id` for a new
+ * sale so visitors who dismissed the last one see it again, or set
+ * `SALE` to null to turn the popup off.
+ */
+export const SALE: { id: string; percentOff: number; code: string } | null = {
+  id: 'holiday-2026',
+  percentOff: 20,
+  code: 'WS20',
+};
+
 export interface MerchPhoto {
   src: string;
   alt: string;
