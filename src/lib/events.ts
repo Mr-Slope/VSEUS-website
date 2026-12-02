@@ -112,6 +112,7 @@ export const UPCOMING_EVENTS: Event[] = [
     posterUrl: null,
     category: 'Social',
     registrationUrl: 'https://www.showpass.com/poker-night/',
+    photo: '/photos/Events/poker-night-2026.jpg',
   },
   {
     id: 'evt-industry-night',
