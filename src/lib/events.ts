@@ -41,7 +41,7 @@ export const UPCOMING_EVENTS: Event[] = [
     posterUrl: null,
     category: 'Social',
     registrationUrl: 'https://www.showpass.com/prenpit2026/',
-    photo: '/photos/Events/pre-n-pit-2026.jpg',
+    photo: '/photos/Events/pre-n-pit-2026-group.jpg',
   },
   {
     id: 'evt-devec-dev-talk',
