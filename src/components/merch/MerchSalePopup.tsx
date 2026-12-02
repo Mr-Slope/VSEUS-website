@@ -4,8 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { SALE, SHOP_URL } from '@/lib/merch';
 
 /**
- * A notification-style card that slides in from the top-right of /merch to
- * feature the current sale (SALE in src/lib/merch.ts). It mirrors the home
+ * A notification-style card that slides in from the top-right of /merch and
+ * the home page to feature the current sale (SALE in src/lib/merch.ts). It mirrors the home
  * page's UpcomingEventPopup: no backdrop, no scroll lock, Escape closes it,
  * and a dismissal is remembered for the browser session, keyed by sale id.
  */
@@ -13,17 +13,32 @@ import { SALE, SHOP_URL } from '@/lib/merch';
 const DISMISS_KEY_PREFIX = 'vseus:merch-sale-popup-dismissed:';
 const OPEN_DELAY_MS = 900;
 
-export function MerchSalePopup() {
+interface MerchSalePopupProps {
+  /**
+   * Called once the popup is out of the way: after it closes, or straight away
+   * when there is no sale or it was already dismissed. The home page uses this
+   * to show its event popup next, so the two cards never overlap.
+   */
+  onDone?: () => void;
+}
+
+export function MerchSalePopup({ onDone }: MerchSalePopupProps = {}) {
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
   const [copied, setCopied] = useState(false);
 
   // Arm the open timer on the client only, so server and first client render match.
   useEffect(() => {
-    if (!SALE) return;
+    if (!SALE) {
+      onDone?.();
+      return;
+    }
 
     try {
-      if (sessionStorage.getItem(DISMISS_KEY_PREFIX + SALE.id) === '1') return;
+      if (sessionStorage.getItem(DISMISS_KEY_PREFIX + SALE.id) === '1') {
+        onDone?.();
+        return;
+      }
     } catch {
       // Private mode or storage disabled: fall through and show it.
     }
@@ -35,6 +50,7 @@ export function MerchSalePopup() {
     }, OPEN_DELAY_MS);
 
     return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -58,7 +74,10 @@ export function MerchSalePopup() {
     }
     setVisible(false);
     // Let the exit transition play before unmounting.
-    window.setTimeout(() => setOpen(false), 300);
+    window.setTimeout(() => {
+      setOpen(false);
+      onDone?.();
+    }, 300);
   }
 
   async function copyCode() {

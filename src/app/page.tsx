@@ -5,7 +5,7 @@ import { ServicePillars } from '@/components/home/ServicePillars';
 import { MerchStrip } from '@/components/home/MerchStrip';
 import { CalendarSection } from '@/components/home/CalendarSection';
 import { SectionDivider } from '@/components/ui/SectionDivider';
-import { UpcomingEventPopup } from '@/components/home/UpcomingEventPopup';
+import { HomePopups } from '@/components/home/HomePopups';
 
 export default function Home() {
   return (
@@ -19,7 +19,7 @@ export default function Home() {
       <MerchStrip />
       <SectionDivider from="midnight-700" to="midnight" variant="dip" size="sm" />
       <CalendarSection />
-      <UpcomingEventPopup />
+      <HomePopups />
     </>
   );
 }

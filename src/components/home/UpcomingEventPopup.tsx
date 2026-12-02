@@ -66,7 +66,12 @@ function countdownLabel(dateStr: string) {
   return `In ${days} days`;
 }
 
-export function UpcomingEventPopup() {
+interface UpcomingEventPopupProps {
+  /** Hold the popup back until this is true, e.g. while another popup is showing. */
+  enabled?: boolean;
+}
+
+export function UpcomingEventPopup({ enabled = true }: UpcomingEventPopupProps = {}) {
   const [event, setEvent] = useState<Event | null>(null);
   const [moreCount, setMoreCount] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -74,6 +79,7 @@ export function UpcomingEventPopup() {
   // Pick the event and arm the open timer on the client only, so the server
   // render and the first client render match (both render nothing).
   useEffect(() => {
+    if (!enabled) return;
     const upcoming = upcomingEvents();
     const next = upcoming[0];
     if (!next) return;
@@ -92,7 +98,7 @@ export function UpcomingEventPopup() {
     }, OPEN_DELAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [enabled]);
 
   // Wire up Escape to dismiss while the card is mounted. No scroll lock and no
   // focus trap: this is a non-modal notification, so the page stays in charge.
