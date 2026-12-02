@@ -126,6 +126,7 @@ export const UPCOMING_EVENTS: Event[] = [
     posterUrl: null,
     category: 'Networking',
     registrationUrl: 'https://www.showpass.com/vseus-industry-night/',
+    photo: '/photos/Events/industry-night-2026.jpg',
   },
   {
     id: 'evt-ew-pin-ceremony',
